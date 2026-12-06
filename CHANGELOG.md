@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.3.1 (2026-12-06)
+
+Fixes from a code review of the fast engine.
+
+- The trials checked against Excel are now the first, middle and last of each batch, so an optimization's check covers
+  several candidates rather than three trials of the first one.
+- Any fault in the fast engine now hands the run to Excel instead of stopping it.
+- A model that reads a cell of a spilled range (dynamic array) is calculated by Excel; such cells look like plain values
+  but change with their formula.
+- Text that Excel may read as a number using regional settings ("1,000", "50%", "$5", dates) is no longer guessed: the
+  run goes to Excel.
+- The results say which engine worked out the whole run (and when Excel did part of it), not just the last batch.
+- Faster on large models: within a run the model is read and checked once, fixed ranges are gathered once, and a sorted
+  lookup table is checked once.
+
 ## 1.3.0 (2026-11-21)
 
 **Much faster simulations.** Stochast now works out large batches of trials with its own formula engine instead of
