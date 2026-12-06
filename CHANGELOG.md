@@ -1,5 +1,26 @@
 # Changelog
 
+## 1.3.2 (2026-12-06)
+
+Fixes from an independent grading of 1.3.1.
+
+- Worksheet results (`STOCHAST.PERCENTILE`, `STOCHAST.CERTAINTY`, percentiles in `STOCHAST.STAT`) now match the
+  pane exactly in the session that ran the simulation; the 201 saved points are used only after reopening a
+  workbook. A count forecast had shown 86.00% where the pane showed 86.27%.
+- On Excel for Mac 16.50 and 16.51 the tornado uses Simulate's assumptions and Check model says which check it had to
+  skip, instead of both stopping with an error (tracing a cell's inputs needs Excel 16.52).
+- Regression diagnostics are a checklist: a problem is marked "!", a clean result "✓".
+- The search box suggests words that find tools in the tab it is on.
+- "What drives it" percentages add up to 100.
+- Tables wider than the pane show a shadow on the side that has more columns.
+- Charts: the dashed line's legend key is a dash, and only a forecast that runs past the history marks where the
+  history ends (the spider chart had a stray mark).
+- More room above "Put best values in the sheet", and the "tight" status label is easier to read.
+- Compare forecasts: when a forecast had no valid trial, the legend put the other forecasts' names on the wrong lines.
+- Releases: the checksum file names only the installer, so `shasum -c` works anywhere. The 1.2.0 and 1.3.0 checksum
+  files were replaced on the releases page for the same reason.
+- The uninstall steps say that it, too, needs Open Anyway.
+
 ## 1.3.1 (2026-12-06)
 
 Fixes from a code review of the fast engine.
@@ -52,7 +73,7 @@ chart's Colour setting.
 **Installing and support.**
 - The installer adds Stochast to Excel during installation (macOS blocks background programs from Excel's
   folder) and keeps working after a reinstall over the same version.
-- `Uninstall Stochast.pkg` removes Stochast without Terminal.
+- `Uninstall-Stochast.pkg` removes Stochast without Terminal.
 - The pane shows the installed version and a **Help and feedback** link.
 
 ## 1.1.0 (2026-11-21)
