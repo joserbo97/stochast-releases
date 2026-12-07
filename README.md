@@ -14,7 +14,7 @@ SHA-256 so you can check your download:
 shasum -a 256 ~/Downloads/Rangewise-*.pkg
 ```
 
-Needs macOS 13.5 or later (Apple silicon or Intel) and Excel for Microsoft 365, version 16.50 or later. The installer
+Needs macOS 13.5 or later (Apple silicon or Intel; so far tested on Apple silicon only) and Excel for Microsoft 365, version 16.50 or later. The installer
 is not yet signed by Apple, so macOS asks you to allow it once under System Settings › Privacy & Security ›
 **Open Anyway**.
 
