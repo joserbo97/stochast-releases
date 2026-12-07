@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stochast for Excel on Mac</title>
+<title>Rangewise for Excel on Mac</title>
 <meta name="description" content="Monte Carlo simulation, forecasting, optimization and statistics inside Excel for Mac. Runs entirely on your Mac.">
 <link rel="icon" href="img/mark.svg">
 <style>
-  /* Same palette as the add-in (see DESIGN.md): navy ink, cream paper, signal orange. */
-  @font-face { font-family: "Space Grotesk"; src: url("fonts/SpaceGrotesk.ttf") format("truetype"); font-weight: 300 700; font-display: swap; }
+  /* Same palette as the add-in (see DESIGN.md): indigo ink, mist paper, coral. */
+  @font-face { font-family: "Sora"; src: url("fonts/Sora.ttf") format("truetype"); font-weight: 100 800; font-display: swap; }
   :root {
-    --bg: #ece7da; --surface: #fbf9f4; --ink: #1b2140; --muted: #585d73; --line: #e3ddcf;
-    --accent: #b8430f; --accent-ink: #ffffff; --hero: #1b2140; --hero-ink: #f4f1e8; --hero-accent: #ff7a45;
-    --display: "Space Grotesk", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    --bg: #e9e7f5; --surface: #faf9fe; --ink: #1f1d52; --muted: #5a5880; --line: #e0def0;
+    --accent: #b43218; --accent-ink: #ffffff; --hero: #1f1d52; --hero-ink: #f4f3fb; --hero-accent: #ff6a4d;
+    --display: "Sora", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #11152b; --surface: #1b2140; --ink: #f4f1e8; --muted: #a9acbf; --line: #2c345a; --accent: #ff7a45; --accent-ink: #1b2140; --hero: #0c1022; }
+    :root { --bg: #121130; --surface: #1f1d52; --ink: #f4f3fb; --muted: #adabd0; --line: #312e6c; --accent: #ff6a4d; --accent-ink: #1f1d52; --hero: #0f0e2a; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -29,11 +29,11 @@
   .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; margin-top: 40px; }
   .hero h1 { font-size: clamp(34px, 5vw, 52px); }
   .hero h1 em { font-style: normal; color: var(--hero-accent); }
-  .hero p { color: #c9cadb; font-size: 18px; max-width: 34em; margin: 18px 0 28px; }
-  .get { display: inline-block; background: var(--hero-accent); color: #1b2140; font: 700 17px var(--display); padding: 14px 26px; border-radius: 12px; text-decoration: none; }
-  .get:hover { background: #ff9467; }
-  .fine { color: #a9acbf; font-size: 14px; margin-top: 14px; }
-  .fine code { color: #e9e6dc; font-size: 12px; overflow-wrap: anywhere; }
+  .hero p { color: #cbc9e6; font-size: 18px; max-width: 34em; margin: 18px 0 28px; }
+  .get { display: inline-block; background: var(--hero-accent); color: #1f1d52; font: 700 17px var(--display); padding: 14px 26px; border-radius: 12px; text-decoration: none; }
+  .get:hover { background: #ff8a72; }
+  .fine { color: #adabd0; font-size: 14px; margin-top: 14px; }
+  .fine code { color: #ecebf7; font-size: 12px; overflow-wrap: anywhere; }
   .shot { border-radius: 18px; box-shadow: 0 24px 60px rgb(0 0 0 / 0.45); width: 100%; max-width: 360px; justify-self: center; }
   section { padding: 64px 0; }
   section h2 { font-size: 30px; margin-bottom: 8px; }
@@ -65,17 +65,17 @@
 <body>
 <header>
   <div class="wrap">
-    <div class="brand"><img src="img/mark.svg" alt="">Stochast</div>
+    <div class="brand"><img src="img/mark.svg" alt="">Rangewise</div>
     <div class="hero">
       <div>
         <h1>Know the odds <em>before</em> you commit.</h1>
-        <p>Stochast adds Monte Carlo simulation, forecasting, optimization and about 150 analysis and forecasting tools to
+        <p>Rangewise adds Monte Carlo simulation, forecasting, optimization and about 150 analysis and forecasting tools to
           Excel for Mac. It works on your own workbooks, and everything runs on your Mac: nothing is sent anywhere.</p>
-        <a class="get" id="download" href="https://github.com/joserbo97/stochast-releases/releases/download/v1.3.2/Stochast-1.3.2.pkg">Download for Mac</a>
-        <p class="fine">Version <span id="version">1.3.2</span> · macOS 13.5 or later · Apple silicon and Intel · Excel for
-          Microsoft 365<br>SHA-256 <code id="sha">fb456f68a1a503d63463a8a952f2ea7cab17a618506262851b35504be5df9d22</code></p>
+        <a class="get" id="download" href="https://github.com/joserbo97/stochast-releases/releases/download/v1.4.0/Rangewise-1.4.0.pkg">Download for Mac</a>
+        <p class="fine">Version <span id="version">1.4.0</span> · macOS 13.5 or later · Apple silicon and Intel · Excel for
+          Microsoft 365<br>SHA-256 <code id="sha">958bddc9cc8b5bda5c4ab69fbf7b3b63ca6599cbcd595d1bd35027aea84c5c9b</code></p>
       </div>
-      <img class="shot" src="img/results.png" alt="The Stochast pane showing a simulated profit forecast: mean, the range covering 90% of trials, and a histogram.">
+      <img class="shot" src="img/results.png" alt="The Rangewise pane showing a simulated profit forecast: mean, the range covering 90% of trials, and a histogram.">
     </div>
   </div>
 </header>
@@ -84,7 +84,7 @@
   <section>
     <div class="wrap">
       <h2>Four modules, one pane</h2>
-      <p class="lede">Mark the uncertain inputs in a spreadsheet you already have, and Stochast tells you how likely
+      <p class="lede">Mark the uncertain inputs in a spreadsheet you already have, and Rangewise tells you how likely
         each outcome is, what drives it, and which choice holds up best.</p>
       <div class="grid">
         <div class="card"><h3>Simulate</h3><p>Give uncertain cells a distribution, run thousands of trials, and read the
@@ -119,16 +119,16 @@
           <li>Download the installer and quit Excel.</li>
           <li>Open the file. If macOS says it cannot check it, open System Settings › Privacy &amp; Security and choose
             <strong>Open Anyway</strong>.</li>
-          <li>Follow the installer; it asks once for your password to trust a certificate used only by Stochast.</li>
-          <li>Open Excel and choose <strong>Home › Stochast</strong>.</li>
+          <li>Follow the installer; it asks once for your password to trust a certificate used only by Rangewise.</li>
+          <li>Open Excel and choose <strong>Home › Rangewise</strong>.</li>
         </ol>
       </div>
       <div class="card">
         <h3>Private by design</h3>
-        <p>Stochast brings its own copy of everything it needs, so it works with no internet connection. The pane is
+        <p>Rangewise brings its own copy of everything it needs, so it works with no internet connection. The pane is
           blocked from contacting any host other than your own Mac, and its certificate can only vouch for
           <code>localhost</code>. Read the <a href="privacy.html">privacy notice</a>.</p>
-        <p class="mt">To remove Stochast, open <a id="uninstaller" href="https://github.com/joserbo97/stochast-releases/releases/download/v1.3.2/Uninstall-Stochast.pkg">Uninstall-Stochast.pkg</a>.
+        <p class="mt">To remove Rangewise, open <a id="uninstaller" href="https://github.com/joserbo97/stochast-releases/releases/download/v1.4.0/Uninstall-Rangewise.pkg">Uninstall-Rangewise.pkg</a>.
           It is not signed by Apple either, so choose <strong>Open Anyway</strong> for it the same way. Your workbooks
           are not touched.</p>
       </div>
@@ -141,7 +141,7 @@
     <p class="links"><a href="https://github.com/joserbo97/stochast-releases/issues">Help and feedback</a> ·
       <a href="https://github.com/joserbo97/stochast-releases/releases">All versions and what changed</a> ·
       <a href="privacy.html">Privacy</a></p>
-    © 2026 Soulbridge Corp. Stochast is not made or endorsed by Microsoft. Microsoft and Excel are trademarks of the
+    © 2026 Soulbridge Corp. Rangewise is not made or endorsed by Microsoft. Microsoft and Excel are trademarks of the
     Microsoft group of companies.
   </div>
 </footer>

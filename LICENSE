@@ -1,4 +1,4 @@
-STOCHAST LICENSE
+RANGEWISE LICENSE
 
 Copyright (c) 2026 Soulbridge Corp
 
@@ -19,21 +19,21 @@ SOFTWARE.
 
 INCLUDED THIRD-PARTY SOFTWARE
 
-Stochast includes the following software, each under its own terms. The full texts are installed in
-/Library/Application Support/Stochast/licenses.
+Rangewise includes the following software, each under its own terms. The full texts are installed in
+/Library/Application Support/Rangewise/licenses.
 
 Microsoft Office JavaScript (Office.js) API Library
   Copyright (c) Microsoft Corporation. Used and distributed under the Microsoft Software License Terms for the
-  Office.js API Library, only for use with Stochast. By installing Stochast you agree to use the Office.js code it
-  contains only with Stochast, and to the restrictions in those terms, which are at least as protective as the
+  Office.js API Library, only for use with Rangewise. By installing Rangewise you agree to use the Office.js code it
+  contains only with Rangewise, and to the restrictions in those terms, which are at least as protective as the
   terms Microsoft grants.
-  Microsoft is not responsible for maintaining, updating or supporting Stochast. Stochast is not made, endorsed or
+  Microsoft is not responsible for maintaining, updating or supporting Rangewise. Rangewise is not made, endorsed or
   supported by Microsoft. Microsoft and Excel are trademarks of the Microsoft group of companies.
 
 Node.js
   Copyright Node.js contributors and other contributors. MIT licence and the licences of the libraries it includes,
   as listed in the Node.js LICENSE file.
 
-Space Grotesk typeface
-  Copyright 2020 The Space Grotesk Project Authors (https://github.com/floriankarsten/space-grotesk).
+Sora typeface
+  Copyright 2019 The Sora Project Authors (https://github.com/sora-xor/sora-font).
   SIL Open Font License, Version 1.1.

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.0 (2026-12-07)
+
+**Stochast is now Rangewise.** A new name, logo and look: a tornado chart for a mark, indigo, mist and coral, and the
+Sora typeface.
+
+- Worksheet functions start with `RANGEWISE.` instead of `STOCHAST.`. Workbooks that use the old names show
+  `#NAME?` until each `STOCHAST.` is replaced with `RANGEWISE.` (Find and Replace in Excel does it in one step).
+- Installing 1.4.0 over Stochast replaces it: the old server, files, certificate and Excel entry are removed, and
+  models and results saved in workbooks are kept. The uninstaller removes either name.
+- Buttons and chips give slightly when pressed, and messages rise into place.
+
 ## 1.3.2 (2026-12-06)
 
 Fixes from an independent grading of 1.3.1.
