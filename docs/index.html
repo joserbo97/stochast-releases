@@ -7,16 +7,16 @@
 <meta name="description" content="Monte Carlo simulation, forecasting, optimization and statistics inside Excel for Mac. Runs entirely on your Mac.">
 <link rel="icon" href="img/mark.svg">
 <style>
-  /* Same palette as the add-in (see DESIGN.md): indigo ink, mist paper, coral. */
+  /* Same palette as the add-in (public/taskpane.css): indigo ink and coral on neutral greys; the hero is indigo. */
   @font-face { font-family: "Sora"; src: url("fonts/Sora.ttf") format("truetype"); font-weight: 100 800; font-display: swap; }
   :root {
-    --bg: #e9e7f5; --surface: #faf9fe; --ink: #1f1d52; --muted: #5a5880; --line: #e0def0;
+    --bg: #f2f2f0; --surface: #ffffff; --ink: #1f1d52; --muted: #5c5b66; --line: #e3e3df;
     --accent: #b43218; --accent-ink: #ffffff; --hero: #1f1d52; --hero-ink: #f4f3fb; --hero-accent: #ff6a4d;
     --display: "Sora", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
     color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #121130; --surface: #1f1d52; --ink: #f4f3fb; --muted: #adabd0; --line: #312e6c; --accent: #ff6a4d; --accent-ink: #1f1d52; --hero: #0f0e2a; }
+    :root { --bg: #161618; --surface: #1f1f22; --ink: #ededf0; --muted: #a4a4ad; --line: #2e2e33; --accent: #ff6a4d; --accent-ink: #1f1d52; --hero: #0f0e2a; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -32,6 +32,11 @@
   .hero p { color: #cbc9e6; font-size: 18px; max-width: 34em; margin: 18px 0 28px; }
   .get { display: inline-block; background: var(--hero-accent); color: #1f1d52; font: 700 17px var(--display); padding: 14px 26px; border-radius: 12px; text-decoration: none; }
   .get:hover { background: #ff8a72; }
+  .gets { display: flex; flex-wrap: wrap; gap: 12px; }
+  .buy { display: inline-block; background: var(--accent); color: var(--accent-ink); font: 700 16px var(--display); padding: 11px 20px; border-radius: 10px; text-decoration: none; }
+  .buy[hidden] { display: none; }
+  .get.alt { background: none; color: var(--hero-ink); box-shadow: inset 0 0 0 2px var(--hero-accent); }
+  .get.alt:hover { background: rgb(255 106 77 / 0.15); }
   .fine { color: #adabd0; font-size: 14px; margin-top: 14px; }
   .fine code { color: #ecebf7; font-size: 12px; overflow-wrap: anywhere; }
   .shot { border-radius: 18px; box-shadow: 0 24px 60px rgb(0 0 0 / 0.45); width: 100%; max-width: 360px; justify-self: center; }
@@ -71,10 +76,15 @@
         <h1>Know the odds <em>before</em> you commit.</h1>
         <p>Rangewise adds Monte Carlo simulation, forecasting, optimization and about 150 analysis and forecasting tools to
           Excel for Mac. It works on your own workbooks, and everything runs on your Mac: nothing is sent anywhere.</p>
-        <a class="get" id="download" href="https://github.com/joserbo97/stochast-releases/releases/download/v1.5.1/Rangewise-1.5.1.pkg">Download for Mac</a>
-        <p class="fine">Version <span id="version">1.5.1</span> · macOS 13.5 or later · Apple silicon and Intel (tested on Apple silicon only) ·
-          Excel for Microsoft 365, 16.50 or later<br>Free for personal use and education; use in a business needs a
-          commercial licence (<a href="https://github.com/joserbo97/stochast-releases/blob/main/LICENSE">licence terms</a>)<br>SHA-256 <code id="sha">9557fab2006209b4219bb773ede28bc5769ee747679c87e278aca742c1da51ce</code></p>
+        <div class="gets">
+          <a class="get" id="download-arm" href="https://github.com/joserbo97/stochast-releases/releases/download/v1.6.0/Rangewise-1.6.0-apple-silicon.pkg">Download for Apple silicon</a>
+          <a class="get alt" id="download-intel" href="https://github.com/joserbo97/stochast-releases/releases/download/v1.6.0/Rangewise-1.6.0-intel.pkg">Download for Intel</a>
+        </div>
+        <p class="fine">Not sure which? Apple menu › About This Mac: “Chip: Apple M…” is Apple silicon, “Processor: …Intel…”
+          is Intel.<br>Version <span id="version">1.6.0</span> · macOS 13.5 or later · Excel for Microsoft 365, 16.50 or
+          later · passed <span id="tests">1,461</span> automated tests<br>Free for personal use and education; use in a business needs a
+          commercial licence (<a href="#licences">licences</a>)<br>SHA-256
+          Apple silicon <code id="sha-arm">9b084fcf4bf16b9f429c546d1e952cbae597760be88b76e7b6e3b513362ef6cd</code><br>SHA-256 Intel <code id="sha-intel">e30d26f8953a41538f6edf23ec0f1a35a51dce7f76cf8c6fb95b1ddff4c4f482</code></p>
       </div>
       <img class="shot" src="img/results.png" alt="The Rangewise pane showing a simulated profit forecast: mean, the range covering 90% of trials, and a histogram.">
     </div>
@@ -96,6 +106,25 @@
           stochastic processes and volatility models.</p></div>
         <div class="card"><h3>Optimize</h3><p>Choose decision cells, limits and a goal, then search for the best values,
           optionally simulating every candidate.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="licences">
+    <div class="wrap two">
+      <div class="card">
+        <h3>Free for personal use and education</h3>
+        <p>Your own projects, study, teaching and research at schools, colleges and universities, and course materials
+          made with Rangewise. Every feature, no time limit, no sign-up.</p>
+      </div>
+      <div class="card">
+        <h3>Commercial licence</h3>
+        <p>Use for, in or paid by a business, government or other organization needs a commercial licence.</p>
+        <!-- The payment link: set href to the Stripe or Lemon Squeezy link and remove `hidden` when it exists. -->
+        <p class="mt"><a class="buy" id="buy" href="" hidden>Buy a commercial licence</a></p>
+        <p class="mt">For several people, an invoice, or any question about licences, open an issue on the
+          <a href="https://github.com/joserbo97/stochast-releases/issues">Rangewise issues page</a>.
+          <a href="https://github.com/joserbo97/stochast-releases/blob/main/LICENSE">Licence terms</a>.</p>
       </div>
     </div>
   </section>
@@ -128,8 +157,9 @@
         <h3>Private by design</h3>
         <p>Rangewise brings its own copy of everything it needs, so it works with no internet connection. The pane is
           blocked from contacting any host other than your own Mac, and its certificate can only vouch for
-          <code>localhost</code>. Read the <a href="privacy.html">privacy notice</a>.</p>
-        <p class="mt">To remove Rangewise, open <a id="uninstaller" href="https://github.com/joserbo97/stochast-releases/releases/download/v1.5.1/Uninstall-Rangewise.pkg">Uninstall-Rangewise.pkg</a>.
+          <code>localhost</code>. Update checks are off unless you turn them on. Read the
+          <a href="privacy.html">privacy notice</a>.</p>
+        <p class="mt">To remove Rangewise, open <a id="uninstaller" href="https://github.com/joserbo97/stochast-releases/releases/download/v1.6.0/Uninstall-Rangewise.pkg">Uninstall-Rangewise.pkg</a>.
           It is not signed by Apple either, so choose <strong>Open Anyway</strong> for it the same way. Your workbooks
           are not touched.</p>
       </div>

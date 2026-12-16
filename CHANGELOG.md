@@ -1,5 +1,36 @@
 # Changelog
 
+## 1.6.0 (2026-12-16)
+
+- Analyze has a Simulation table: the whole simulation is run for each value of one input you control (a price, an
+  order size), with the same random draws for every value, and the forecast's mean and 5th to 95th percentile are
+  tabulated and charted.
+- Analyze has Stress analysis: one assumption is drawn only from a slice of its range (say its lowest 10%), the
+  others exactly as in the base run, and the forecast's mean, spread and percentiles are compared side by side.
+- The download page has a Licences section; the licence says where to buy a commercial licence.
+- Update checks, off unless you turn them on (Updates, at the bottom of the pane): Rangewise's server asks GitHub
+  once a day for the latest release number, and the pane shows when a newer one is out. The privacy notice says
+  exactly what is sent.
+- The pane opens on Get started; with only one profile, the profile controls wait closed at the bottom of the model.
+- Coral marks only warnings, the main action and the first data series: plain-words notes are grey, and links,
+  toggles, checkboxes and selected chips are ink.
+- Histograms have a count axis (25, 50, 75 trials), and say what they count in each bar's tooltip.
+- Analyze's tornado colours bars as Simulate's drivers do: coral raises the outcome, indigo lowers it.
+- The forecast band and its edges are easier to see.
+- The website uses the pane's neutral greys.
+- One server for the whole Mac, started at startup as a hidden account of its own (`_rangewise`), which is the only
+  account that can read the server's private key. Up to 1.5 a server ran in each user's session and the key was
+  readable by every local account. The log moves to `/Library/Logs/Rangewise`.
+- The fast engine runs models that draw their own random numbers: `RAND()`, `RANDBETWEEN` and formulas such as
+  `NORM.INV(RAND(), 10, 2)` are drawn afresh on every trial instead of sending the whole run to Excel. Excel cannot
+  repeat a draw, so its check trials read Excel's draws back and check everything after them as usual.
+- The fast engine also runs RATE, NPER, NORM.INV, NORM.S.INV, LOGNORM.INV, NORM.DIST, NORM.S.DIST (and their older
+  names), DATE, YEAR, MONTH, DAY, EDATE, EOMONTH and DAYS, each checked against Excel for Mac's own answers.
+- IRR finds rates that take more than 20 steps, as Excel does: the rental pro forma no longer drops 9 to 25 trials
+  in 10,000.
+- Trials that end in an error are reported right under the results' headline, with their share, instead of below
+  the chart. "1 formulas" now reads "1 formula".
+
 ## 1.5.1 (2026-12-16)
 
 - Formulas: an odd root of a negative number works as in Excel: `=(-8)^(1/3)` is −2 (it was #NUM!, and simulation
