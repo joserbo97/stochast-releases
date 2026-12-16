@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.5.1 (2026-12-16)
+
+- Formulas: an odd root of a negative number works as in Excel: `=(-8)^(1/3)` is −2 (it was #NUM!, and simulation
+  trials that reached it were dropped). Other fractional powers of a negative number stay #NUM!, as in Excel.
+- Tables write every number in a column with the same decimal places (8,029.0 under 6,288.8, not 8,029), and a chart
+  axis uses one unit for all its labels (−5,000 to 10,000 or −5k to 10k, never both).
+- Kurtosis is labelled "Excess kurtosis" (0 for a normal curve), and the forecast ranking's columns say they are RMSE.
+- With several people signed in to one Mac, the second person's Rangewise server waits quietly for the port instead
+  of exiting and being restarted every 30 seconds, and takes over when the first signs out. The server log is
+  trimmed past 1 MB.
+- Download page: current screenshots and the licence terms; COMPARISON.md updated for 1.5.0.
+
 ## 1.5.0 (2026-12-15)
 
 - New licence: free for personal use and education; commercial use needs a licence from Soulbridge Corp (see
