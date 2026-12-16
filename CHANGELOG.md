@@ -1,5 +1,120 @@
 # Changelog
 
+## 1.5.0 (2026-12-15)
+
+- New licence: free for personal use and education; commercial use needs a licence from Soulbridge Corp (see
+  LICENSE). Versions up to 1.4.0 keep the MIT licence they shipped with.
+- Line charts show each line's value where you point: a guide at the nearest point and a box with the values there.
+  The forecast chart names the period ("Period 26: Forecast 196.4, Low 190.7, High 202.2"); the cumulative views
+  give the value and its percentage.
+- Histogram bars name their share of trials on hover as well as the count ("23 trials (2.3%)").
+- Explore data: with up to four numeric columns, the summary table puts one data column per table column and the
+  nine figures down the side, so it fits the pane instead of scrolling 170 pixels sideways.
+- Simulate: a fitted curve on the histogram gets a key naming it ("Fitted curve: Normal"). Compare forecasts labels
+  its height as the share of trials (0% to 10%) from zero, where its axis used to run from −0.5 to 1.5, says what
+  the height means, and suggests Standardize when one forecast spans only a sliver of the axis. Percentage axes keep
+  a decimal where needed (2.5%, not "3%").
+- Simulate: the assumption editor reads its curve in numbers as you type ("Middle 8,255.2 · 8 in 10 between 7,448.9
+  and 9,335.6"), so you can check the range you meant without running anything.
+- Optimize: when a decision's value in the sheet lies outside its allowed range, the range bar shows an arrow at that
+  end instead of a ring that looked like a value inside it.
+- Simulate results: the histogram fills its frame and labels four or five round values along the bottom instead of
+  two. The 90% range reads "−6,338 to −756.3" rather than "−6,338 – −756.3", which looked like a double minus.
+  The cumulative charts label their axis 0% to 100% rather than 0 to 1, and "What drives it" has a key for its two
+  colours ("Raises Profit", "Lowers Profit").
+- Charts: long names no longer run off the edge. Tornado and sensitivity rows, and the labels under bar, box,
+  Pareto and 3D charts, are shortened to fit by the width of their letters; the full name is in the tooltip.
+- Charts: every value axis uses round steps (0, 2M, 4M rather than 670, 1,913.4, 3,156.6) and short labels (40k,
+  1.25M). This covers bar, box, control, Pareto, Q-Q, area, point, fan, 3D and dendrogram charts, which used four
+  evenly spaced raw values, and the histogram's axis. Histogram markers show their value ("mean 454,670").
+- Charts: a 95% range is shaded between its two edges (time-series forecasts, ARIMA, trend lines, simulated paths,
+  survival curves). The observed history is drawn on top, so the fitted line no longer hides it.
+- Fit from expert estimates reads each expert's minimum, most likely value, maximum and weight by column. A blank or
+  text cell used to shift the later numbers into its place, so the pool could use the wrong figures without a word; it
+  now names the expert and the cell ("Ben: the minimum is blank").
+- Mood's median test, Bartlett's test, the coefficient-of-variation test and Bonferroni comparisons say when they skip
+  a blank or text cell in a group, like the other tools, instead of leaving it out silently.
+- Two-way ANOVA with replication and three-way ANOVA add, when the design comes out unbalanced, how many rows were
+  left out for a blank or text value. Grid ANOVAs given only a column of labels say the range holds no numbers.
+- Cox regression that cannot be fitted on a small sample says how many events there are per column and suggests about
+  10 per column; custom regression with too few rows after lags says how many are usable and how many it needs.
+- When a picked range is too short, the message says how many values or rows it has, not only how many are needed
+  ("The data needs at least 8 values (it has 5)."). This comes from the shared length checks, so it covers the
+  statistics, time-series, econometrics and machine-learning tools alike.
+- Trend lines (linear, polynomial, exponential, logarithmic, power) show a 95% range around the forecast: the
+  regression prediction interval, as R's predict(lm, interval = "prediction") gives it, built on the log scale for
+  exponential and power curves. Nonlinear extrapolation (auto) still gives no range: there is no standard one for it.
+- ARIMA and seasonal ARIMA draw their 95% range on the chart and put it in the forecast table and the sheet export,
+  like the time-series forecast, instead of a second table below the coefficients.
+- Time-series "Auto: best fit" ranks the methods by how far each missed the last few periods when they were held back
+  (tuned on the history before them, then asked to forecast them), not by how closely it follows the history it was
+  tuned to, which favoured the methods that bend most to the data. The ranking table shows both errors. A history too
+  short to hold back two periods keeps the old ranking, and says so.
+- The time-series forecast shows a 95% range around each forecast: dotted lines on the chart, Low and High columns in
+  the table and in "Write to a new sheet", and a note on how the range was worked out. Single and double exponential
+  smoothing, seasonal additive and Holt–Winters additive use R's predict.HoltWinters (checked against R in 28 cases).
+  Moving averages and the multiplicative methods, where R's formula does not hold, use how far the method's own
+  forecasts missed when rerun from earlier points of the history.
+- Run buttons in Analyze and Forecast use what is selected in the sheet when one required cell or range was left
+  "nothing picked", instead of asking you to go back and press "Use selection". A result cell must be a formula, an
+  input a typed-in number, and a data range more than one cell, or nothing is filled.
+- After "Create example" in Simulate or Optimize, the pane scrolls to the Run button, which the message tells you to
+  press and which was below the example's long list of inputs.
+- A picked cell with no label shows its address once ("Sheet1!U4"), not twice.
+- Analyze's tornado and scenario tools say what the result cell has to be (a formula) when none is picked.
+- Simulate's Run card shows only Trials; sampling, seed, early stopping and the batch and engine switches are under
+  "More run options", which opens by itself when any of them is not its default.
+- A quieter pane: neutral grey surfaces instead of tinted indigo and lavender, smaller corners, cards with a
+  hairline edge, the system font everywhere but the wordmark, one segmented style for the module and view tabs, and
+  a normal-height run button. Coral is still the only accent.
+- The fast engine now runs models whose fixed cells (cells no assumption reaches) use functions it does not support,
+  such as EOMONTH or SWITCH: those cells keep the value Excel shows for the whole run. Fixed cells using RAND,
+  RANDBETWEEN, RANDARRAY, NOW, INDIRECT, CELL or INFO still send the run to Excel. Of the 25 benchmark models,
+  12 now run on the fast engine, up from 8.
+- The fast engine reads defined names that stand for a cell or a block of cells (`=Price*Units`, `=SUM(Costs)`),
+  including a sheet's own names. Names for constants, formulas or whole columns still send the run to Excel. Of the
+  25 benchmark models, 13 now run on the fast engine.
+- The fast engine works out IRR, the way Excel documents it (Newton's method from the guess, at most 20 steps, to
+  0.00001 percent), and IPMT and PPMT (the interest and principal parts of a payment). Of the 25 benchmark models, 16
+  now run on the fast engine.
+- The fast engine works out LARGE and SMALL (a k that is not a whole number is left to Excel), SLN, and STDEV.S,
+  STDEV.P, STDEV, VAR.S, VAR.P and VAR. Of the 25 benchmark models, 19 now run on the fast engine.
+- The fast engine reads an OFFSET whose position and size no assumption changes (a rolling window, `=SUM(OFFSET(B9,
+  1-D1,0,D1,1))`) as the cells it points at. An OFFSET an assumption moves still sends the run to Excel. Of the 25
+  benchmark models, 20 now run on the fast engine.
+- Messages saying why a run went through Excel keep a function name's capitals ("because RAND gives…", not "rAND").
+- The fast engine reads table references to a column or a table's data (`Sales[Revenue]`, `Sales[[#Data],[Revenue]]`,
+  `Sales[]`) as those cells. References to this row, headers, totals or several columns still send the run to Excel.
+  Of the 25 benchmark models, 21 now run on the fast engine. (The benchmark's rental property model had cash flows that
+  were all negative, so its IRR had no answer; its rent is now high enough to have one.)
+- The fast engine reads whole columns (`=SUMIF(A:A,"sale",B:B)`, `$B:$D`, `Sheet2!C:C`, and names that stand for
+  one) in SUM, SUMIF(S), COUNTIF(S), AVERAGE, AVERAGEIF(S), MIN, MAX, MEDIAN, COUNT, LARGE, SMALL, STDEV, VAR,
+  SUMPRODUCT, AND, OR, INDEX, MATCH and VLOOKUP, down to the workbook's last used row. The empty cells below still count
+  where Excel counts them (`COUNTIF(A:A,"<>x")`, INDEX past the last row). Whole columns anywhere else, and whole rows,
+  still send the run to Excel. Of the 25 benchmark models, 22 now run on the fast engine.
+- The fast engine works out XLOOKUP for one result: exact match (the default), exact or next smaller or larger
+  (numbers), wildcards, searching first to last or last to first, and the value to show when nothing is found. Its
+  regular-expression match, binary searches, a return range that would spill, and next smaller or larger over text or
+  blanks still send the run to Excel. Of the 25 benchmark models, 23 now run on the fast engine.
+- Fixes from grading round 08:
+  - The fast engine gives Excel's answers for `INDEX` with row 0 on a single row, for wildcards (`*`, `?`, `~`) in
+    exact-match `MATCH` and `VLOOKUP`, and for numbers from 1E+15 up turned into text (`1E+20`, not 21 digits).
+    Numbers below 0.0001 turned into text are left to Excel.
+  - Regression diagnostics say what the squared-term (curvature) check found, and name predictors it could not test.
+  - The spider chart says when it shows fewer inputs than the tornado.
+  - Tables with five or more columns use a smaller size so they fit the pane.
+  - The server removes the old Stochast log file; the uninstaller removes each user's log file.
+  - INSTALL.md, the download page, COMPARISON.md and the privacy page are brought up to date: what has been tested
+    (Apple silicon only, Excel 16.115), the "Error installing functions" message, and the 1.4.0 name and date.
+- Fixes from grading round 09:
+  - The installer's registration step refuses to follow symbolic links in a user's Excel folder and no longer writes
+    a temporary file there.
+  - Numbers in the pane use a true minus sign; t statistics keep four significant digits; the tornado table's numbers
+    share decimals; line and scatter charts use round axis values.
+  - The regression curvature check sits in the Diagnostics list; Holt–Winters, Box–Cox and Ljung–Box use en dashes.
+  - Correlation names and the sampling method show in full at the pane's narrowest width.
+  - README lists the fast engine's size and depth limits; INSTALL.md says which versions remove old log files.
+
 ## 1.4.0 (2026-12-07)
 
 **Stochast is now Rangewise.** A new name, logo and look: a tornado chart for a mark, indigo, mist and coral, and the
