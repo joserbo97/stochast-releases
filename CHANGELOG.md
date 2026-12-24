@@ -1,5 +1,54 @@
 # Changelog
 
+## 1.7.2 (2026-12-24)
+
+- Fixed: a worksheet percentile beyond 99.5% or below 0.5% changed after a workbook was reopened (a 99.9th
+  percentile of 43 came back as 131). A saved run now keeps 20 finer points in each tail. Run the simulation once
+  more in a workbook saved by an earlier version.
+- Faster on larger models: formulas with comparisons (IF, MAX against a limit) run about three times faster on the
+  fast engine, and a large model no longer freezes Stop and the progress bar for seconds at a time.
+- `INDEX` with row or column 0 (a whole row or column) is sent to Excel with that reason, instead of failing the
+  engine's check.
+- Figures that sit side by side share their decimals: the results headline, the Statistics card, the tornado
+  table, R² beside adjusted R², and skewness and kurtosis in every column.
+- Optimize's messages use the words on its screen: goal, decisions and limits (they said objective, decision
+  variable and constraint).
+- Spanish: simulation trials are "iteraciones" ("pruebas" stays for statistical tests), and the search boxes'
+  example words are in Spanish.
+- The footer's items no longer break in the middle; a chart's key keeps its distance from a table under it; tables
+  that do not scroll no longer show a faint shadow at their edges.
+- Much faster exact lookups and conditional sums on numbers: 1,000 exact `VLOOKUP`s on number keys went from about
+  3,000 s to 12 s per 10,000 trials, and 20 `SUMIFS` over 1,000 rows from 263 s to 8 s.
+- `DATE(1900,2,29)` is day 60, as in Excel. Comparisons that put text with accented letters in order are sent to
+  Excel, whose ordering the engine does not reproduce.
+- Optimize results, the chart's mean label, the tornado's base label and the time-series smoothing constants share
+  their decimals with the figures beside them.
+- The forecast's name is plain text until you point at it; the Test button stays level with its box.
+- Tool search finds Tornado by "sensitivity", Descriptive statistics by "describe" and the time-series forecast by
+  "Holt".
+- The installer's welcome page describes the one server and its hidden account, and the update-check exception. A
+  user who was signed out during an upgrade gets the new registration at the next login.
+- The release now has a checksum for the uninstaller too.
+- Documents: the comparison, accuracy and privacy pages match the current version; the download page says that
+  nothing is sent unless you turn on update checks.
+
+## 1.7.1 (2026-12-23)
+
+- Fixed: a worksheet function given a distribution's Spanish name (`"Uniforme"`) gave #VALUE! unless the pane was in
+  Spanish. Spanish names now work whatever language the pane is in.
+- Fixed: the "Automatic" language choice named the language in use, not the one the Mac would give.
+- Fixed: in Spanish, a long name in a drop-down gave the pane a sideways scrollbar.
+
+## 1.7.0 (2026-12-20)
+
+- The pane can be in Spanish. It follows the Mac's language, or pick one at the bottom of the pane (Automatic,
+  English, Español). All of the pane's text is translated: the tabs, every Analyze and Forecast tool, distribution
+  names and their fields, forecasting method names, the example models (their sheets are written in Spanish too),
+  charts and error messages. Left in English on purpose: worksheet function names and their help in Excel's formula
+  bar, the decision-tree outline keywords (decision:, chance:, end:, p=, value=), option codes you type, and sample
+  data. Numbers are still typed and shown the English way (1,234.5).
+- Worksheet functions accept a distribution by its English name, its Spanish name or its code.
+
 ## 1.6.0 (2026-12-16)
 
 - Analyze has a Simulation table: the whole simulation is run for each value of one input you control (a price, an
