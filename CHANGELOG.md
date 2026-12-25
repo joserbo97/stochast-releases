@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.3 (2026-12-25)
+
+- Fixed: two results where the fast engine differed from Excel, both read from Excel itself. A formula that ends in
+  an addition or subtraction which cancels (`=A1-A2-A3` at 1, 0.9 and 0.1) is 0, as in Excel, not -2.78E-17, so an
+  `IF` on its sign takes Excel's branch. `INT(4.35*100)` is 435, not 434.
+
 ## 1.7.2 (2026-12-24)
 
 - Fixed: a worksheet percentile beyond 99.5% or below 0.5% changed after a workbook was reopened (a 99.9th
